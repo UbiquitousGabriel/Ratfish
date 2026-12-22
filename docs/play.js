@@ -28,9 +28,14 @@ const plate=id=>plates.find(p=>p.id===id)
 // The ratio holds each drawing's place so the page does not jump while art loads.
 const art=id=>'<figure class="'+plate(id).shape+'"><img draggable="false" alt="" style="--shape:'+plate(id).size.join('/')+'" src="art/'+id+'.webp"></figure>'
 const order=['right','up','left']
+// Every visit opens on the cover. A returning player can pick up where they left off.
+function cover(){
+ const back=save!=='Intro'&&Object.hasOwn(scenes,save)
+ return {type:'cover',choices:back?[{text:'Continue',swipe:'right',to:save},{text:'Start',swipe:'left',to:'Intro'}]:[{text:'Start',swipe:'any',to:'Intro'}]}
+}
 function show(id){
  drag=null
- scene=scenes[id]||{type:'cover',choices:[{text:'Start',swipe:'any',to:'Intro'}]}
+ scene=scenes[id]||cover()
  const {type,match,choices}=scene
  if(scenes[id])try{localStorage.setItem(key,id)}catch{}
  main.className=type
@@ -151,4 +156,4 @@ window.onresize=fit
 new ResizeObserver(()=>{if(!drag)fit()}).observe(document.querySelector('header'))
 document.fonts.ready.then(fit)
 window.onload=fit
-show(Object.hasOwn(scenes,save)?save:'cover')
+show('cover')
