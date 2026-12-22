@@ -34,7 +34,7 @@ function cover(){
  return {type:'cover',choices:back?[{text:'Continue',swipe:'right',to:save},{text:'Start',swipe:'left',to:'Intro'}]:[{text:'Start',swipe:'any',to:'Intro'}]}
 }
 // The disclaimer opens over the cover or an ending, then returns to the same spot.
-const disclaimer='This is Version 2 of Ratfish, a playable storyboard with temporary, AI-assisted illustrations. The story, characters and original Ratfish drawing are my own. To build this version, I photographed more than 200 pages from my personal sketchbooks and used them as the base set for a local image model, which produced early drafts. I then used ChatGPT, guided by the same sketches, to develop the illustrations and help build the game. The pictures are stand-ins, not final artwork. For Version 3, I plan to redraw every scene by hand.'
+const disclaimer='This is Version 2 of Ratfish, a playable storyboard with temporary, AI-assisted illustrations. The story, characters and original Ratfish drawing are my own. To build this version, I photographed more than 200 pages from my personal sketchbooks and used them as the base set for a local image model, which produced early drafts. I then used ChatGPT, guided by the same sketches, to develop the illustrations. The pictures are stand-ins, not final artwork. For Version 3, I plan to redraw every scene by hand.'
 const aboutLink='<button class="about-link">About the art</button>'
 let from='cover',spot=0
 function show(id){
