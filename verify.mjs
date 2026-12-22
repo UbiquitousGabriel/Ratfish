@@ -17,7 +17,7 @@ assert.match(code,/const order=\['right','up','left'\]/)
 const seen=new Set(['Intro'])
 let endings=0,choices=0
 const paths=new Set(['index.html','.nojekyll','type/LICENSE.txt'])
-for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g))paths.add(m[1])
+for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g))paths.add(m[1].split('?')[0])
 for(const m of read('style.css').matchAll(/url\(['"]?([^'")]+)['"]?\)/g))paths.add(m[1])
 for(const p of plates){
  paths.add('art/'+p.id+'.webp')

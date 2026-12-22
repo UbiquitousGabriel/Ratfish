@@ -26,7 +26,7 @@ Visit [the local game](http://127.0.0.1:8000/docs/). Tap a line, swipe the illus
 4. When the deployment finishes, use **Visit site** on the Pages screen. The usual project address is `https://USERNAME.github.io/REPOSITORY/`. Leave `/docs` out of that public URL.
 5. Open the link in a fresh browser session. Check the creator credit, start a game, swipe a profile, toggle sound, and reload to verify the save.
 
-Future updates use the same publishing folder. No dependency install, build command, external fonts, API keys or backend are needed.
+Future updates use the same publishing folder. When you change `style.css`, `data.js` or `play.js`, raise the `?v=` number beside it in `index.html` so phones load the new file instead of a saved one. No dependency install, build command, external fonts, API keys or backend are needed.
 
 [GitHub’s publishing guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
