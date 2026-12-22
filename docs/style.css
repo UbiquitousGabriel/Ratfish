@@ -93,6 +93,8 @@ nav button{font-size:18px}
 .byline{font:17px/1.45 Press,monospace;text-align:center;color:var(--ink);margin:2px 0 12px}
 .byline strong{white-space:nowrap}
 .cover .tall{margin:8px auto 12px}
+.about-link{display:block;margin:0 auto;padding:0 12px;min-height:44px;font-size:16px;color:var(--moss);text-decoration:underline;text-underline-offset:2px}
+.about article{margin:auto 0;user-select:text}
 @media(max-height:700px){
   .cover h1 img{height:18svh}
   .cover .tall img{max-height:41svh}

@@ -33,16 +33,23 @@ function cover(){
  const back=save!=='Intro'&&Object.hasOwn(scenes,save)
  return {type:'cover',choices:back?[{text:'Continue',swipe:'right',to:save},{text:'Start',swipe:'left',to:'Intro'}]:[{text:'Start',swipe:'any',to:'Intro'}]}
 }
+// The disclaimer opens over the cover or an ending, then returns to the same spot.
+const disclaimer='This is Version 2 of Ratfish, a playable storyboard with temporary, AI-assisted illustrations. The story, characters and original Ratfish drawing are my own. To build this version, I photographed more than 200 pages from my personal sketchbooks and used them as the base set for a local image model, which produced early drafts. I then used ChatGPT, guided by the same sketches, to develop the illustrations and help build the game. The pictures are stand-ins, not final artwork. For Version 3, I plan to redraw every scene by hand.'
+const aboutLink='<button class="about-link">About the art</button>'
+let from='cover',spot=0
 function show(id){
  drag=null
- scene=scenes[id]||cover()
+ const returning=main.dataset.scene==='about'&&id===from
+ if(id==='about'){from=main.dataset.scene;spot=scrollY}
+ scene=id==='about'?{type:'about',choices:[{text:'Back',swipe:'any',to:from}]}:scenes[id]||cover()
  const {type,match,choices}=scene
  if(scenes[id])try{localStorage.setItem(key,id)}catch{}
  main.className=type
  main.dataset.scene=id
  let html=''
  const pics=n=>plates.filter(a=>a.scene===id&&a.after_paragraph===n).map(a=>art(a.id)).join('')
- if(type==='cover')html='<h1><span class="sr">Ratfish</span><img alt="" src="art/ui_logo.webp"></h1><p class="byline">A game by <strong>Gabriel Aguilar</strong></p>'+art('intro_ratfish')+'<small>Contains strong language</small>'
+ if(type==='cover')html='<h1><span class="sr">Ratfish</span><img alt="" src="art/ui_logo.webp"></h1><p class="byline">A game by <strong>Gabriel Aguilar</strong></p>'+art('intro_ratfish')+'<small>Contains strong language</small>'+aboutLink
+ else if(type==='about')html='<p><strong>Disclaimer:</strong> '+disclaimer+'</p>'
  else{
  html+=pics(0)
  if(type==='intro')html+=pics(1)
@@ -57,7 +64,7 @@ function show(id){
  })
  if(type==='ending'||type==='intro')html+=art('ui_divider_'+(1+['Intro','JessicaDate','EnidDate','MikaelDate','ZaryaDate','EndOfTheLine'].indexOf(id)%3))
  }
- if(type==="ending")html+='<footer class="byline">Created by <strong>Gabriel Aguilar</strong></footer>'
+ if(type==="ending")html+='<footer class="byline">Created by <strong>Gabriel Aguilar</strong></footer>'+aboutLink
  main.innerHTML='<article>'+html+'</article><nav aria-label="Choices"></nav>'
  card=main.firstElementChild
  for(let c of [...choices].sort((a,b)=>order.indexOf(a.swipe)-order.indexOf(b.swipe))){
@@ -70,8 +77,10 @@ function show(id){
  btn.onclick=()=>go(c)
  main.lastElementChild.append(btn)
  }
+ const link=card.querySelector('.about-link')
+ if(link)link.onclick=()=>{plink();show('about')}
  fit()
- window.scrollTo(0,0)
+ window.scrollTo(0,returning?spot:0)
  warm(id)
 }
 // Fetch the next scene's first drawing once this one is in, so a swipe lands on a finished page.
@@ -146,8 +155,10 @@ main.onpointerup=main.onpointercancel=e=>{
 }
 function fit(){
  if(['profile','chat','cover'].includes(scene.type)){
- const max=scene.type==='profile'?385:scene.type==='cover'?405:330
+ let max=scene.type==='profile'?385:scene.type==='cover'?405:330
  main.style.setProperty('--pic',max+'px')
+ // The cover drawing is capped by the screen, so shrink from the size it really has.
+ if(scene.type==='cover')max=Math.min(max,card.querySelector('figure img').clientHeight)
  const excess=Math.max(0,document.documentElement.scrollHeight-innerHeight)
  let pic=Math.max(90,max-excess-2)
  // A sideways phone scrolls either way, so keep the drawing big enough to enjoy.

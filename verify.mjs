@@ -12,6 +12,7 @@ new Script(code)
 assert.match(html,/name="author" content="Gabriel Aguilar"/)
 assert.match(code,/A game by <strong>Gabriel Aguilar/)
 assert.match(code,/Created by <strong>Gabriel Aguilar/)
+assert.match(code,/This is Version 2 of Ratfish/)
 assert.match(code,/const order=\['right','up','left'\]/)
 const seen=new Set(['Intro'])
 let endings=0,choices=0
