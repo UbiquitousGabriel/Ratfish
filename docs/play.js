@@ -93,7 +93,11 @@ function go(c){
  if(matched)navigator.vibrate?.(28)
  show(c.to)
 }
-document.querySelector('#reset').onclick=()=>{plink();show('FirstMatch')}
+document.querySelector('#reset').onclick=()=>{
+ save=null
+ try{localStorage.removeItem(key)}catch{}
+ plink();show('cover')
+}
 const choice=d=>scene.choices.find(c=>c.swipe===d||c.swipe==='any')
 window.onkeydown=e=>{
  const d={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up'}[e.key]

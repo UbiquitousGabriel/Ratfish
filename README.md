@@ -16,7 +16,7 @@ Open [docs/index.html](docs/index.html) in a browser, or run this from the repos
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [the local game](http://127.0.0.1:8000/docs/). Tap a line, swipe the illustration or press the matching arrow key. Progress and sound preferences stay in the current browser. A new domain starts a fresh save. Start over returns to Jessica.
+Visit [the local game](http://127.0.0.1:8000/docs/). Tap a line, swipe the illustration or press the matching arrow key. Progress and sound preferences stay in the current browser. A new domain starts a fresh save. The game opens on the cover, where returning players can continue. Start over clears the saved place and returns to the cover.
 
 ## Publish on GitHub Pages
 
